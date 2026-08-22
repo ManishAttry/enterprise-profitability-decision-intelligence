@@ -1,0 +1,29 @@
+$kind: http-request
+name: Score churn
+method: POST
+url: '{{baseUrl}}/score/churn'
+order: 2000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "customer_id": "{{customerId}}"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status is 200', () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      pm.test('Churn response has typed business fields', () => {
+        pm.expect(body.customer_id).to.eql(pm.variables.replaceIn('{{customerId}}'));
+        pm.expect(body.churn_probability).to.be.within(0, 1);
+        pm.expect(body.risk_band).to.be.oneOf(['low', 'medium', 'high']);
+        pm.expect(body.features.frequency).to.be.at.least(1);
+        pm.expect(body.limitations).to.be.an('array').that.is.not.empty;
+        pm.expect(body.source_type).to.be.a('string');
+      });
+examples: './.resources/Score churn.resources/examples'

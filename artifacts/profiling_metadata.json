@@ -1,0 +1,16 @@
+{
+  "source": "data\\processed",
+  "rows": 24000,
+  "date_min": "2023-01-01",
+  "date_max": "2024-12-31",
+  "checks": {
+    "transaction_id_unique": true,
+    "positive_quantity": true,
+    "non_negative_price": true,
+    "discount_in_range": true,
+    "revenue_reconciles": true,
+    "product_fk": true,
+    "customer_fk": true,
+    "return_fk": true
+  }
+}

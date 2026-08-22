@@ -1,0 +1,18 @@
+$kind: http-request
+name: Health
+method: GET
+url: '{{baseUrl}}/health'
+order: 1000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status is 200', () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      pm.test('Health schema is coherent', () => {
+        pm.expect(body).to.have.all.keys('status', 'service', 'version', 'data_ready', 'artifacts_ready');
+        pm.expect(body.status).to.be.oneOf(['ok', 'degraded']);
+        pm.expect(body.data_ready).to.be.a('boolean');
+        pm.expect(body.artifacts_ready).to.be.a('boolean');
+      });
+examples: './.resources/Health.resources/examples'

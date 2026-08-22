@@ -1,0 +1,8 @@
+$kind: collection
+name: Business Decision Intelligence API
+description: 'Local validation requests for the artifact-backed FastAPI demonstration. Outputs may rely on SYNTHETIC_DEMO data and are not production decisions.'
+variables:
+  - key: customerId
+    value: C000001
+  - key: category
+    value: Home

@@ -1,0 +1,49 @@
+{
+  "scenarios": {
+    "Base": {
+      "price": 1,
+      "volume": 1,
+      "unit_cost": 1,
+      "marketing": 1,
+      "return_pressure": 1
+    },
+    "Upside": {
+      "price": 1.02,
+      "volume": 1.06,
+      "unit_cost": 0.99,
+      "marketing": 1.03,
+      "return_pressure": 0.95
+    },
+    "Downside": {
+      "price": 0.98,
+      "volume": 0.9,
+      "unit_cost": 1.08,
+      "marketing": 0.97,
+      "return_pressure": 1.2
+    }
+  },
+  "results": [
+    {
+      "scenario": "Base",
+      "revenue": 1392253.61,
+      "contribution": 454023.42592000007,
+      "cm_pct": 0.3261068404915108,
+      "change_vs_base": 0.0
+    },
+    {
+      "scenario": "Upside",
+      "revenue": 1509025.4734638003,
+      "contribution": 524823.3934645042,
+      "cm_pct": 0.3477896183288612,
+      "change_vs_base": 70799.96754450409
+    },
+    {
+      "scenario": "Downside",
+      "revenue": 1215826.3313280002,
+      "contribution": 309822.1511294401,
+      "cm_pct": 0.25482434715082486,
+      "change_vs_base": -144201.27479055995
+    }
+  ],
+  "warning": "Deterministic sensitivity on synthetic/demo inputs; not a forecast."
+}

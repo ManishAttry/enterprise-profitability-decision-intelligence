@@ -1,0 +1,32 @@
+$kind: http-request
+name: Forecast
+method: POST
+url: '{{baseUrl}}/forecast'
+order: 3000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "horizon_months": 3,
+      "category": "{{category}}"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status is 200', () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      pm.test('Forecast schema and horizon are sane', () => {
+        pm.expect(body.method).to.include('Seasonal naive');
+        pm.expect(body.horizon_months).to.eql(3);
+        pm.expect(body.forecasts).to.be.an('array').with.lengthOf(3);
+        body.forecasts.forEach(point => {
+          pm.expect(point).to.have.all.keys('month', 'category', 'forecast_units');
+          pm.expect(point.forecast_units).to.be.at.least(0);
+        });
+        pm.expect(body.warning).to.be.a('string').and.not.empty;
+      });
+examples: './.resources/Forecast.resources/examples'

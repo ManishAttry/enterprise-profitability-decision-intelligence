@@ -1,0 +1,19 @@
+{
+  "validation": "rolling-origin, last up to 6 months/category",
+  "rows": 120,
+  "metrics": {
+    "ETS": {
+      "MAE": 61.666667,
+      "WAPE": 0.125398
+    },
+    "HistGradientBoosting": {
+      "MAE": 68.053611,
+      "WAPE": 0.138386
+    },
+    "Seasonal naive": {
+      "MAE": 54.633333,
+      "WAPE": 0.111096
+    }
+  },
+  "warning": "Synthetic data and short history; do not use as a production forecast."
+}

@@ -1,0 +1,7 @@
+{
+  "budget": 500.0,
+  "customers_selected": 0,
+  "spend": 0.0,
+  "expected_incremental_value": 0.0,
+  "assumption_warning": "Uplift is synthetic; validate in randomized holdout."
+}

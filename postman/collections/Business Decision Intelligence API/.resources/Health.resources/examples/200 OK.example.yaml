@@ -1,0 +1,21 @@
+$kind: http-example
+name: 200 OK
+request:
+  url: '{{baseUrl}}/health'
+  method: GET
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "status": "ok",
+        "service": "business-decision-intelligence-api",
+        "version": "0.1.0",
+        "data_ready": true,
+        "artifacts_ready": true
+      }

@@ -1,0 +1,90 @@
+-- Create a blank table named _Measures and assign all measures to it.
+Revenue = SUM ( fact_economics[revenue] )
+Gross Revenue = SUM ( fact_economics[gross_revenue] )
+Refunds = SUM ( fact_economics[refund_amount] )
+COGS = SUM ( fact_economics[cogs] )
+Gross Profit = [Revenue] - [COGS]
+Gross Margin % = DIVIDE ( [Gross Profit], [Revenue] )
+Marketing = SUM ( fact_economics[allocated_marketing] )
+Fulfillment = SUM ( fact_economics[fulfillment] )
+Channel Fees = SUM ( fact_economics[channel_fees] )
+Return Processing Cost = SUM ( fact_economics[return_processing_cost] )
+Service Cost = SUM ( fact_economics[service_cost] )
+Contribution Margin = SUM ( fact_economics[contribution_margin] )
+Contribution Margin % = DIVIDE ( [Contribution Margin], [Revenue] )
+Orders = DISTINCTCOUNT ( fact_economics[invoice_id] )
+Units = SUM ( fact_economics[quantity] )
+Returned Units = SUM ( fact_economics[return_quantity] )
+Return Rate = DIVIDE ( [Returned Units], [Units] )
+Discount = SUM ( fact_economics[discount_amount] )
+Discount Rate = DIVIDE ( [Discount], [Gross Revenue] )
+Customers = DISTINCTCOUNT ( fact_economics[customer_id] )
+New Customers =
+CALCULATE (
+    DISTINCTCOUNT ( dim_customer[customer_id] ),
+    TREATAS ( VALUES ( dim_date[date] ), dim_customer[first_purchase_date] )
+)
+Repeat Customers =
+COUNTROWS (
+    FILTER (
+        VALUES ( fact_economics[customer_id] ),
+        CALCULATE ( DISTINCTCOUNT ( fact_economics[invoice_id] ) ) >= 2
+    )
+)
+Repeat Rate = DIVIDE ( [Repeat Customers], [Customers] )
+Revenue Budget = SUM ( fact_budget[revenue_budget] )
+COGS Budget = SUM ( fact_budget[cogs_budget] )
+Marketing Budget = SUM ( fact_budget[marketing_budget] )
+Operating Cost Budget = SUM ( fact_budget[operating_cost_budget] )
+Budget Contribution = [Revenue Budget] - [COGS Budget] - [Marketing Budget] - [Operating Cost Budget]
+Revenue Variance = [Revenue] - [Revenue Budget]
+Revenue Variance % = DIVIDE ( [Revenue Variance], [Revenue Budget] )
+Contribution Variance = [Contribution Margin] - [Budget Contribution]
+Contribution Variance % = DIVIDE ( [Contribution Variance], [Budget Contribution] )
+Prior Month Revenue = CALCULATE ( [Revenue], DATEADD ( dim_date[date], -1, MONTH ) )
+Revenue MoM % = DIVIDE ( [Revenue] - [Prior Month Revenue], [Prior Month Revenue] )
+Prior Year Revenue = CALCULATE ( [Revenue], DATEADD ( dim_date[date], -1, YEAR ) )
+Revenue YoY % = DIVIDE ( [Revenue] - [Prior Year Revenue], [Prior Year Revenue] )
+Acquisition Spend =
+CALCULATE (
+    [Marketing],
+    TREATAS ( VALUES ( dim_customer[acquisition_channel_id] ), fact_economics[channel_id] )
+)
+CAC = DIVIDE ( [Acquisition Spend], [New Customers] )
+Observed Months = DISTINCTCOUNT ( fact_economics[month] )
+CLV 12M Proxy = DIVIDE ( [Contribution Margin], [Observed Months] ) * 12
+Churned Customers 90D =
+VAR AsOfDate = CALCULATE ( MAX ( fact_economics[order_date] ), ALL ( fact_economics ) )
+RETURN
+COUNTROWS (
+    FILTER (
+        VALUES ( fact_economics[customer_id] ),
+        DATEDIFF ( CALCULATE ( MAX ( fact_economics[order_date] ) ), AsOfDate, DAY ) > 90
+    )
+)
+Churn Rate 90D = DIVIDE ( [Churned Customers 90D], [Customers] )
+Forecast Units = SUM ( fact_forecast[forecast_units] )
+Forecast Lower 80 = SUM ( fact_forecast[lower_80] )
+Forecast Upper 80 = SUM ( fact_forecast[upper_80] )
+Scenario Revenue = SUM ( scenario_results[revenue] )
+Scenario Contribution = SUM ( scenario_results[contribution] )
+Scenario CM % = DIVIDE ( [Scenario Contribution], [Scenario Revenue] )
+Scenario Contribution Impact = SUM ( scenario_results[change_vs_base] )
+
+-- Optional native What-if controls. Create disconnected one-column tables with GENERATESERIES
+-- named Price Change, Volume Change, Unit Cost Change, Marketing Change, Return Change.
+Selected Price Factor = 1 + DIVIDE ( SELECTEDVALUE ( 'Price Change'[Price Change], 0 ), 100 )
+Selected Volume Factor = 1 + DIVIDE ( SELECTEDVALUE ( 'Volume Change'[Volume Change], 0 ), 100 )
+Selected Unit Cost Factor = 1 + DIVIDE ( SELECTEDVALUE ( 'Unit Cost Change'[Unit Cost Change], 0 ), 100 )
+Selected Marketing Factor = 1 + DIVIDE ( SELECTEDVALUE ( 'Marketing Change'[Marketing Change], 0 ), 100 )
+Selected Return Factor = 1 + DIVIDE ( SELECTEDVALUE ( 'Return Change'[Return Change], 0 ), 100 )
+What-if Revenue = [Revenue] * [Selected Price Factor] * [Selected Volume Factor]
+What-if Contribution =
+    [What-if Revenue]
+    - [COGS] * [Selected Volume Factor] * [Selected Unit Cost Factor]
+    - [Marketing] * [Selected Marketing Factor]
+    - [Fulfillment] * [Selected Volume Factor]
+    - [Channel Fees] * [Selected Price Factor] * [Selected Volume Factor]
+    - [Return Processing Cost] * [Selected Return Factor] * [Selected Volume Factor]
+    - [Service Cost] * [Selected Volume Factor]
+What-if Contribution Impact = [What-if Contribution] - [Contribution Margin]

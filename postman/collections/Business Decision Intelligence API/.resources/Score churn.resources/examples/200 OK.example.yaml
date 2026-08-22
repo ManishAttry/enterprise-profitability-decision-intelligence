@@ -1,0 +1,24 @@
+$kind: http-example
+name: 200 OK
+request:
+  url: '{{baseUrl}}/score/churn'
+  method: POST
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "customer_id": "C000001",
+        "churn_probability": 0.075572,
+        "risk_band": "low",
+        "as_of_date": "2024-12-31",
+        "features": {"recency": 14, "frequency": 23, "monetary": 1158.14, "avg_discount": 0.05, "aov": 50.353913},
+        "model_label": "no purchase in 90 days after cutoff",
+        "source_type": "SYNTHETIC_DEMO",
+        "limitations": ["synthetic/demo economics"]
+      }

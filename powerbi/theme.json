@@ -1,0 +1,18 @@
+{
+  "name": "BDI Finance",
+  "dataColors": ["#17365D", "#4472C4", "#00A6A6", "#ED7D31", "#A5A5A5", "#70AD47", "#C00000"],
+  "background": "#FFFFFF",
+  "foreground": "#17365D",
+  "tableAccent": "#4472C4",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "title": [{"show": true, "fontFamily": "Segoe UI Semibold", "fontSize": 12, "fontColor": {"solid": {"color": "#17365D"}}}],
+        "labels": [{"fontFamily": "Segoe UI", "fontSize": 10, "color": {"solid": {"color": "#333333"}}}],
+        "background": [{"show": true, "color": {"solid": {"color": "#FFFFFF"}}, "transparency": 0}],
+        "border": [{"show": true, "color": {"solid": {"color": "#D9E1F2"}}, "radius": 4}]
+      }
+    },
+    "page": {"*": {"background": [{"color": {"solid": {"color": "#F7F9FC"}}, "transparency": 0}]}}
+  }
+}

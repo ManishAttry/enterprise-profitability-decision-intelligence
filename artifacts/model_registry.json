@@ -1,0 +1,36 @@
+{
+  "registry_version": "1.0",
+  "dataset": {
+    "version": "synthetic-demo-v1",
+    "source": "SYNTHETIC_DEMO",
+    "period_start": "2023-01-01",
+    "period_end": "2024-12-31",
+    "rows": 24000,
+    "seed": 42
+  },
+  "models": [
+    {
+      "name": "category-demand-forecast",
+      "version": "0.1.0",
+      "selected_model": "Seasonal naive",
+      "training_period": "available history before each rolling origin",
+      "validation_period": "last up to 6 months per category",
+      "features": ["category", "month", "seasonal lag 12"],
+      "metrics": {"MAE": 54.633333, "WAPE": 0.111096},
+      "assumptions": ["synthetic demo", "short 24-month history", "generated seasonality"],
+      "metadata_file": "artifacts/forecast_metadata.json"
+    },
+    {
+      "name": "customer-churn-hist-gradient-boosting",
+      "version": "0.1.0",
+      "selected_model": "HistGradientBoostingClassifier",
+      "training_period": "earlier eligible cutoffs",
+      "validation_period": "cutoff 2024-09-22",
+      "features": ["recency", "frequency", "monetary", "avg_discount", "aov"],
+      "metrics": {"ROC_AUC": 0.5139265697, "PR_AUC": 0.1111101075, "Brier": 0.0897666704},
+      "assumptions": ["90-day inactivity label", "synthetic demo", "not causal uplift"],
+      "metadata_file": "artifacts/churn_model_metadata.json"
+    }
+  ],
+  "created_from_recorded_artifacts": true
+}

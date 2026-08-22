@@ -1,0 +1,28 @@
+$kind: http-request
+name: Scenario
+method: POST
+url: '{{baseUrl}}/scenario'
+order: 4000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "scenario": "Upside"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test('Status is 200', () => pm.response.to.have.status(200));
+      const body = pm.response.json();
+      pm.test('Scenario output uses bounded saved assumptions', () => {
+        pm.expect(body.scenario).to.eql('Upside');
+        pm.expect(body.assumptions.volume).to.eql(1.06);
+        pm.expect(body.contribution_change_vs_base).to.be.above(0);
+        pm.expect(body.contribution_margin_pct).to.be.within(-1, 1);
+        pm.expect(body.warning).to.include('not a forecast');
+      });
+examples: './.resources/Scenario.resources/examples'

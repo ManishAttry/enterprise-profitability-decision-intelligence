@@ -1,0 +1,23 @@
+$kind: http-example
+name: 200 OK
+request:
+  url: '{{baseUrl}}/scenario'
+  method: POST
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "scenario": "Upside",
+        "assumptions": {"price": 1.02, "volume": 1.06, "unit_cost": 0.99, "marketing": 1.03, "return_pressure": 0.95},
+        "revenue": 1509025.47,
+        "contribution": 524823.39,
+        "contribution_margin_pct": 0.34779,
+        "contribution_change_vs_base": 70799.97,
+        "warning": "Deterministic sensitivity on synthetic/demo inputs; not a forecast."
+      }

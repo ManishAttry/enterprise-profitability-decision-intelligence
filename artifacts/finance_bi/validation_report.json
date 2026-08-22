@@ -1,0 +1,10 @@
+{
+  "sheets_exact": true,
+  "pnl_formulas": true,
+  "budget_formulas": true,
+  "tables": true,
+  "charts": true,
+  "freeze_panes": true,
+  "extracts_present": true,
+  "passed": true
+}

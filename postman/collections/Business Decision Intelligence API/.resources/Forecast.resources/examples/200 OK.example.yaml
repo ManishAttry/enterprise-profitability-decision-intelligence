@@ -1,0 +1,22 @@
+$kind: http-example
+name: 200 OK
+request:
+  url: '{{baseUrl}}/forecast'
+  method: POST
+response:
+  statusCode: 200
+  statusText: OK
+  headers:
+    - key: Content-Type
+      value: application/json
+  body:
+    type: json
+    content: |-
+      {
+        "method": "Seasonal naive (same category/month one year earlier)",
+        "horizon_months": 1,
+        "forecasts": [{"month": "2025-01", "category": "Home", "forecast_units": 1000.0}],
+        "validation": "rolling-origin, last up to 6 months/category",
+        "benchmark_wape": 0.111096,
+        "warning": "Synthetic data and short history; do not use as a production forecast."
+      }

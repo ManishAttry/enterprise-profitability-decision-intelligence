@@ -1,0 +1,8 @@
+{
+  "seed": 42,
+  "demo_rows": 24000,
+  "start_date": "2023-01-01",
+  "months": 24,
+  "raw_retail_path": "data/raw/online_retail_II.xlsx",
+  "output_dir": "data/processed"
+}
